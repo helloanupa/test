@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>All Registrations | EduReg Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        :root{--primary:#4f46e5;--primary-l:#6366f1;--secondary:#06b6d4;--success:#10b981;--danger:#ef4444;--warning:#f59e0b;--info:#3b82f6;--dark:#0f172a;--dark-2:#1e293b;--dark-3:#334155;--dark-4:#475569;--text:#e2e8f0;--text-muted:#94a3b8;--border:rgba(255,255,255,0.07);--card-bg:rgba(30,41,59,0.8);--sidebar-w:260px}
+        body{font-family:'Inter',sans-serif;background:var(--dark);color:var(--text);min-height:100vh;display:flex}
+        .sidebar{width:var(--sidebar-w);min-height:100vh;background:var(--dark-2);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;z-index:100}
+        .sidebar-brand{padding:1.75rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.9rem}
+        .brand-icon{width:42px;height:42px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#fff}
+        .brand-text h2{font-size:1.15rem;font-weight:800}.brand-text span{font-size:.72rem;color:var(--text-muted)}
+        .sidebar-nav{flex:1;padding:1.25rem 0}.nav-section{margin-bottom:1.5rem}
+        .nav-section-title{padding:0 1.5rem .5rem;font-size:.65rem;font-weight:700;color:var(--dark-4);text-transform:uppercase;letter-spacing:.1em}
+        .nav-item{display:flex;align-items:center;gap:.85rem;padding:.7rem 1.5rem;color:var(--text-muted);text-decoration:none;font-size:.875rem;font-weight:500;transition:background .2s,color .2s;position:relative}
+        .nav-item:hover{background:rgba(255,255,255,.04);color:var(--text)}
+        .nav-item.active{background:linear-gradient(90deg,rgba(79,70,229,.2),transparent);color:var(--primary-l)}
+        .nav-item.active::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--primary)}
+        .nav-item i{width:18px;text-align:center}.nav-badge{margin-left:auto;background:var(--primary);color:#fff;font-size:.68rem;font-weight:700;padding:.15rem .45rem;border-radius:20px}
+        .sidebar-footer{padding:1.25rem 1.5rem;border-top:1px solid var(--border)}
+        .admin-profile{display:flex;align-items:center;gap:.75rem}
+        .admin-avatar{width:38px;height:38px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;color:#fff}
+        .admin-info .name{font-size:.875rem;font-weight:600}.admin-info .role{font-size:.72rem;color:var(--text-muted)}
+        .main-content{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column}
+        .topbar{position:sticky;top:0;z-index:50;background:rgba(15,23,42,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;align-items:center;gap:1rem}
+        .topbar-title{font-size:1.25rem;font-weight:700;flex:1}
+        .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1.2rem;border-radius:10px;font-size:.85rem;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;border:none;text-decoration:none;transition:all .2s}
+        .btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-l));color:#fff;box-shadow:0 4px 15px rgba(79,70,229,.3)}.btn-primary:hover{transform:translateY(-1px)}
+        .btn-success{background:linear-gradient(135deg,var(--success),#059669);color:#fff;box-shadow:0 4px 15px rgba(16,185,129,.3)}.btn-success:hover{transform:translateY(-1px)}
+        .btn-ghost{background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--text-muted)}.btn-ghost:hover{background:rgba(255,255,255,.1);color:var(--text)}
+        .btn-sm{padding:.35rem .8rem;font-size:.78rem}
+        .page-content{padding:2rem;flex:1}
+        .stats-mini{display:flex;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap}
+        .stat-mini{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:.85rem 1.2rem;display:flex;align-items:center;gap:.75rem;backdrop-filter:blur(10px)}
+        .stat-mini-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+        .stat-mini p{font-size:.72rem;color:var(--text-muted)}.stat-mini h4{font-size:1.2rem;font-weight:700}
+        .toolbar{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:1.25rem 1.5rem;margin-bottom:1.5rem;backdrop-filter:blur(10px)}
+        .search-input-wrap{position:relative;flex:1;min-width:200px}.search-input-wrap i{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--text-muted)}
+        .search-input{width:100%;padding:.65rem 1rem .65rem 2.5rem;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Inter',sans-serif;font-size:.875rem;outline:none;transition:border-color .2s}
+        .search-input:focus{border-color:var(--primary)}.search-input::placeholder{color:var(--text-muted)}
+        .filter-select{padding:.65rem 1rem;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Inter',sans-serif;font-size:.82rem;outline:none;cursor:pointer}
+        .filter-select option{background:var(--dark-2)}
+        .table-card{background:var(--card-bg);border:1px solid var(--border);border-radius:20px;overflow:hidden;backdrop-filter:blur(10px)}
+        .table-header{padding:1.2rem 1.75rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+        .table-header h3{font-size:1rem;font-weight:700}.table-header span{font-size:.8rem;color:var(--text-muted)}
+        .data-table{width:100%;border-collapse:collapse}
+        .data-table th{padding:.7rem 1.2rem;text-align:left;font-size:.72rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--border);background:rgba(0,0,0,.1)}
+        .data-table td{padding:.85rem 1.2rem;font-size:.85rem;border-bottom:1px solid rgba(255,255,255,.03);vertical-align:middle}
+        .data-table tr:last-child td{border-bottom:none}.data-table tr:hover td{background:rgba(255,255,255,.02)}
+        .badge{display:inline-flex;align-items:center;padding:.2rem .65rem;border-radius:20px;font-size:.74rem;font-weight:600}
+        .badge-green{background:rgba(16,185,129,.15);color:#6ee7b7}.badge-red{background:rgba(239,68,68,.15);color:#fca5a5}
+        .badge-yellow{background:rgba(245,158,11,.15);color:#fcd34d}.badge-blue{background:rgba(59,130,246,.15);color:#93c5fd}
+        .badge-gray{background:rgba(148,163,184,.15);color:#cbd5e1}
+        .avatar-sm{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--primary),var(--secondary));display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:#fff;margin-right:.6rem}
+        .td-with-avatar{display:flex;align-items:center}
+        .pagination{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.75rem;border-top:1px solid var(--border);flex-wrap:wrap;gap:.75rem}
+        .pagination-info{font-size:.8rem;color:var(--text-muted)}
+        .pagination-btns{display:flex;gap:.4rem}
+        .page-btn{width:34px;height:34px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--text-muted);cursor:pointer;font-family:'Inter',sans-serif;font-size:.82rem;display:flex;align-items:center;justify-content:center;transition:all .2s}
+        .page-btn:hover{background:rgba(255,255,255,.1);color:var(--text)}.page-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+        .toast{position:fixed;bottom:2rem;right:2rem;z-index:9999;background:var(--dark-2);border:1px solid var(--border);border-radius:12px;padding:1rem 1.5rem;display:flex;align-items:center;gap:.75rem;box-shadow:0 10px 30px rgba(0,0,0,.4);transform:translateY(100px);opacity:0;transition:all .3s;min-width:280px}
+        .toast.show{transform:translateY(0);opacity:1}
+        .toast-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+        .toast.success .toast-icon{background:rgba(16,185,129,.15);color:#6ee7b7}.toast.error .toast-icon{background:rgba(239,68,68,.15);color:#fca5a5}
+        .toast-text .title{font-weight:600;font-size:.9rem}.toast-text .msg{font-size:.8rem;color:var(--text-muted)}
+    </style>
+</head>
+<body>
+<aside class="sidebar">
+    <div class="sidebar-brand">
+        <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+        <div class="brand-text"><h2>EduReg</h2><span>Admin Panel</span></div>
+    </div>
+    <nav class="sidebar-nav">
+        <div class="nav-section">
+            <div class="nav-section-title">Overview</div>
+            <a href="admin-dashboard.html" class="nav-item"><i class="fas fa-gauge-high"></i> Dashboard</a>
+        </div>
+        <div class="nav-section">
+            <div class="nav-section-title">Management</div>
+            <a href="admin-students.html" class="nav-item"><i class="fas fa-user-graduate"></i> Students <span class="nav-badge">10</span></a>
+            <a href="admin-courses.html" class="nav-item"><i class="fas fa-book"></i> Courses <span class="nav-badge">12</span></a>
+            <a href="admin-registrations.html" class="nav-item active"><i class="fas fa-list-check"></i> Registrations <span class="nav-badge" id="sbRegCount">24</span></a>
+        </div>
+        <div class="nav-section">
+            <div class="nav-section-title">Account</div>
+            <a href="#" class="nav-item"><i class="fas fa-user-shield"></i> Profile</a>
+            <a href="index.html" class="nav-item"><i class="fas fa-right-from-bracket"></i> Logout</a>
+        </div>
+    </nav>
+    <div class="sidebar-footer">
+        <div class="admin-profile">
+            <div class="admin-avatar">SA</div>
+            <div class="admin-info"><div class="name">Super Admin</div><div class="role">Administrator</div></div>
+        </div>
+    </div>
+</aside>
+
+<div class="main-content">
+    <header class="topbar">
+        <span class="topbar-title"><i class="fas fa-list-check" style="color:var(--success);margin-right:.5rem"></i>All Registrations</span>
+        <div style="display:flex;gap:.75rem">
+            <button class="btn btn-success" onclick="exportCSV()"><i class="fas fa-file-excel"></i> Export Excel</button>
+        </div>
+    </header>
+
+    <div class="page-content">
+        <div class="stats-mini">
+            <div class="stat-mini">
+                <div class="stat-mini-icon" style="background:rgba(79,70,229,.15);color:#a5b4fc"><i class="fas fa-list-check"></i></div>
+                <div><p>Total</p><h4 id="statTotal">24</h4></div>
+            </div>
+            <div class="stat-mini">
+                <div class="stat-mini-icon" style="background:rgba(16,185,129,.15);color:#6ee7b7"><i class="fas fa-circle-check"></i></div>
+                <div><p>Enrolled</p><h4 id="statEnrolled">24</h4></div>
+            </div>
+            <div class="stat-mini">
+                <div class="stat-mini-icon" style="background:rgba(239,68,68,.15);color:#fca5a5"><i class="fas fa-circle-xmark"></i></div>
+                <div><p>Dropped</p><h4 id="statDropped">0</h4></div>
+            </div>
+            <div class="stat-mini">
+                <div class="stat-mini-icon" style="background:rgba(59,130,246,.15);color:#93c5fd"><i class="fas fa-trophy"></i></div>
+                <div><p>Completed</p><h4 id="statCompleted">0</h4></div>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <div class="search-input-wrap">
+                <i class="fas fa-search"></i>
+                <input type="text" class="search-input" id="searchInput" placeholder="Search student name, course code..." oninput="filterRegs()">
+            </div>
+            <select class="filter-select" id="statusFilter" onchange="filterRegs()">
+                <option value="">All Status</option>
+                <option value="Enrolled">Enrolled</option>
+                <option value="Dropped">Dropped</option>
+                <option value="Completed">Completed</option>
+                <option value="Failed">Failed</option>
+            </select>
+            <select class="filter-select" id="courseFilter" onchange="filterRegs()">
+                <option value="">All Courses</option>
+                <option value="CS101">CS101</option>
+                <option value="CS201">CS201</option>
+                <option value="CS301">CS301</option>
+                <option value="WEB301">WEB301</option>
+                <option value="MATH101">MATH101</option>
+                <option value="MATH201">MATH201</option>
+                <option value="ENG101">ENG101</option>
+                <option value="NET201">NET201</option>
+                <option value="AI401">AI401</option>
+                <option value="PHY101">PHY101</option>
+            </select>
+        </div>
+
+        <div class="table-card">
+            <div class="table-header">
+                <h3>Registration Records</h3>
+                <span id="tableInfo">24 registrations</span>
+            </div>
+            <div style="overflow-x:auto">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Student</th>
+                            <th>Student ID</th>
+                            <th>Course</th>
+                            <th>Credits</th>
+                            <th>Status</th>
+                            <th>Grade</th>
+                            <th>Registered</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="regBody"></tbody>
+                </table>
+            </div>
+            <div class="pagination">
+                <div class="pagination-info" id="paginationInfo">Showing all 24 registrations</div>
+                <div class="pagination-btns">
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast">
+    <div class="toast-icon"><i id="toastIcon"></i></div>
+    <div class="toast-text"><div class="title" id="toastTitle"></div><div class="msg" id="toastMsg"></div></div>
+</div>
+
+<script>
+const registrations = [
+    {id:1,  student:'Alex Chen',     sid:'STU-2024-001', course:'CS101', cname:'Intro to CS',           credits:3, status:'Enrolled', grade:null, date:'2024-08-01'},
+    {id:2,  student:'Alex Chen',     sid:'STU-2024-001', course:'CS201', cname:'Data Structures',        credits:3, status:'Enrolled', grade:null, date:'2024-08-01'},
+    {id:3,  student:'Alex Chen',     sid:'STU-2024-001', course:'MATH101',cname:'Calculus I',            credits:4, status:'Enrolled', grade:null, date:'2024-08-01'},
+    {id:4,  student:'Maria Santos',  sid:'STU-2024-002', course:'CS101', cname:'Intro to CS',           credits:3, status:'Enrolled', grade:null, date:'2024-08-01'},
+    {id:5,  student:'Maria Santos',  sid:'STU-2024-002', course:'CS301', cname:'Database Systems',       credits:3, status:'Enrolled', grade:null, date:'2024-08-01'},
+    {id:6,  student:'Maria Santos',  sid:'STU-2024-002', course:'WEB301',cname:'Web Development',        credits:3, status:'Enrolled', grade:null, date:'2024-08-01'},
+    {id:7,  student:'James Williams',sid:'STU-2024-003', course:'MATH101',cname:'Calculus I',            credits:4, status:'Enrolled', grade:null, date:'2024-08-02'},
+    {id:8,  student:'James Williams',sid:'STU-2024-003', course:'MATH201',cname:'Discrete Mathematics',  credits:3, status:'Enrolled', grade:null, date:'2024-08-02'},
+    {id:9,  student:'James Williams',sid:'STU-2024-003', course:'ENG101', cname:'Technical Writing',     credits:2, status:'Enrolled', grade:null, date:'2024-08-02'},
+    {id:10, student:'Priya Sharma',  sid:'STU-2024-004', course:'CS101', cname:'Intro to CS',           credits:3, status:'Enrolled', grade:null, date:'2024-08-02'},
+    {id:11, student:'Priya Sharma',  sid:'STU-2024-004', course:'CS201', cname:'Data Structures',        credits:3, status:'Enrolled', grade:null, date:'2024-08-02'},
+    {id:12, student:'Priya Sharma',  sid:'STU-2024-004', course:'WEB301',cname:'Web Development',        credits:3, status:'Enrolled', grade:null, date:'2024-08-02'},
+    {id:13, student:'Carlos Rivera', sid:'STU-2024-005', course:'MATH101',cname:'Calculus I',            credits:4, status:'Enrolled', grade:null, date:'2024-08-02'},
+    {id:14, student:'Carlos Rivera', sid:'STU-2024-005', course:'PHY101', cname:'Physics for Engineers', credits:4, status:'Enrolled', grade:null, date:'2024-08-02'},
+    {id:15, student:'Sophie Martin', sid:'STU-2024-006', course:'CS101', cname:'Intro to CS',           credits:3, status:'Enrolled', grade:null, date:'2024-08-03'},
+    {id:16, student:'Sophie Martin', sid:'STU-2024-006', course:'ENG101', cname:'Technical Writing',     credits:2, status:'Enrolled', grade:null, date:'2024-08-03'},
+    {id:17, student:'Aiden Kim',     sid:'STU-2024-007', course:'CS201', cname:'Data Structures',        credits:3, status:'Enrolled', grade:null, date:'2024-08-03'},
+    {id:18, student:'Aiden Kim',     sid:'STU-2024-007', course:'NET201', cname:'Computer Networks',     credits:3, status:'Enrolled', grade:null, date:'2024-08-03'},
+    {id:19, student:'Aiden Kim',     sid:'STU-2024-007', course:'AI401',  cname:'Artificial Intelligence',credits:3, status:'Enrolled', grade:null, date:'2024-08-03'},
+    {id:20, student:'Fatima Hassan', sid:'STU-2024-008', course:'MATH201',cname:'Discrete Mathematics',  credits:3, status:'Enrolled', grade:null, date:'2024-08-03'},
+    {id:21, student:'Fatima Hassan', sid:'STU-2024-008', course:'ENG101', cname:'Technical Writing',     credits:2, status:'Enrolled', grade:null, date:'2024-08-03'},
+    {id:22, student:'Emma Johnson',  sid:'STU-2024-010', course:'CS101', cname:'Intro to CS',           credits:3, status:'Enrolled', grade:null, date:'2024-08-03'},
+    {id:23, student:'Emma Johnson',  sid:'STU-2024-010', course:'CS301', cname:'Database Systems',       credits:3, status:'Enrolled', grade:null, date:'2024-08-03'},
+    {id:24, student:'Emma Johnson',  sid:'STU-2024-010', course:'WEB301',cname:'Web Development',        credits:3, status:'Enrolled', grade:null, date:'2024-08-03'},
+];
+
+let data = [...registrations];
+const badges = {Enrolled:'badge-green', Dropped:'badge-red', Completed:'badge-blue', Failed:'badge-yellow'};
+
+function renderTable() {
+    const tbody = document.getElementById('regBody');
+    if (!data.length) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:3rem;color:var(--text-muted)"><i class="fas fa-list" style="font-size:2rem;display:block;margin-bottom:.75rem"></i>No registrations found</td></tr>`;
+        return;
+    }
+    tbody.innerHTML = data.map((r,i) => `
+        <tr>
+            <td style="color:var(--text-muted)">${i+1}</td>
+            <td>
+                <div class="td-with-avatar">
+                    <div class="avatar-sm">${r.student.split(' ').map(w=>w[0]).join('')}</div>
+                    ${r.student}
+                </div>
+            </td>
+            <td style="color:var(--text-muted);font-size:.8rem">${r.sid}</td>
+            <td>
+                <div style="font-weight:700;font-size:.82rem">${r.course}</div>
+                <div style="color:var(--text-muted);font-size:.75rem">${r.cname}</div>
+            </td>
+            <td><span class="badge badge-blue">${r.credits} cr</span></td>
+            <td>
+                <select class="filter-select" style="padding:.2rem .5rem;font-size:.78rem;border-radius:8px;min-width:100px" onchange="updateStatus(${r.id},this.value)">
+                    <option ${r.status==='Enrolled'?'selected':''}>Enrolled</option>
+                    <option ${r.status==='Dropped'?'selected':''}>Dropped</option>
+                    <option ${r.status==='Completed'?'selected':''}>Completed</option>
+                    <option ${r.status==='Failed'?'selected':''}>Failed</option>
+                </select>
+            </td>
+            <td style="color:var(--text-muted)">${r.grade != null ? r.grade+'%' : '—'}</td>
+            <td style="color:var(--text-muted);font-size:.8rem">${r.date}</td>
+            <td>
+                <button class="btn btn-ghost btn-sm" style="color:#fca5a5;border-color:rgba(239,68,68,.2)" onclick="dropReg(${r.id})">
+                    <i class="fas fa-ban"></i>
+                </button>
+            </td>
+        </tr>
+    `).join('');
+
+    document.getElementById('tableInfo').textContent = `${data.length} registration${data.length!==1?'s':''}`;
+    document.getElementById('paginationInfo').textContent = `Showing ${data.length} of ${registrations.length}`;
+    document.getElementById('sbRegCount').textContent = registrations.length;
+    updateStats();
+}
+
+function updateStats() {
+    document.getElementById('statTotal').textContent     = registrations.length;
+    document.getElementById('statEnrolled').textContent  = registrations.filter(r=>r.status==='Enrolled').length;
+    document.getElementById('statDropped').textContent   = registrations.filter(r=>r.status==='Dropped').length;
+    document.getElementById('statCompleted').textContent = registrations.filter(r=>r.status==='Completed').length;
+}
+
+function updateStatus(id, newStatus) {
+    const r = registrations.find(x=>x.id===id);
+    if (r) { r.status = newStatus; }
+    filterRegs();
+    showToast('success','Status Updated',`Registration #${id} status changed to ${newStatus}.`);
+}
+
+function dropReg(id) {
+    const r = registrations.find(x=>x.id===id);
+    if (r) { r.status = 'Dropped'; }
+    filterRegs();
+    showToast('success','Registration Dropped',`${r.student} dropped from ${r.course}.`);
+}
+
+function filterRegs() {
+    const q    = document.getElementById('searchInput').value.toLowerCase();
+    const st   = document.getElementById('statusFilter').value;
+    const code = document.getElementById('courseFilter').value;
+    data = registrations.filter(r => {
+        const mq   = !q    || `${r.student} ${r.sid} ${r.course}`.toLowerCase().includes(q);
+        const mst  = !st   || r.status === st;
+        const mcode= !code || r.course === code;
+        return mq && mst && mcode;
+    });
+    renderTable();
+}
+
+function exportCSV() {
+    const headers = ['#','Student','Student ID','Course Code','Course Name','Credits','Status','Grade','Registered At'];
+    const rows = registrations.map((r,i) => [i+1, r.student, r.sid, r.course, r.cname, r.credits, r.status, r.grade||'', r.date]);
+    const csv = [headers, ...rows].map(row => row.map(c=>`"${c}"`).join(',')).join('\n');
+    const blob = new Blob([csv], {type:'text/csv'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `registrations_${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+    showToast('success','Export Successful','Registrations downloaded as CSV.');
+}
+
+function showToast(type, title, msg) {
+    const t = document.getElementById('toast');
+    const ic= document.getElementById('toastIcon');
+    t.className = `toast ${type}`;
+    ic.className = type==='success'?'fas fa-check':'fas fa-circle-exclamation';
+    document.getElementById('toastTitle').textContent = title;
+    document.getElementById('toastMsg').textContent   = msg;
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+renderTable();
+</script>
+</body>
+</html>
